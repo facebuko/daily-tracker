@@ -1,0 +1,5 @@
+[functions.daily-reminder]
+verify_jwt = false
+
+[functions.health-ingest]
+verify_jwt = false
