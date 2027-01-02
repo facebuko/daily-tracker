@@ -12,11 +12,11 @@ Private life tracker (Health, Mood, Finance, Journal, Pokémon, Tasks). React + 
    ```
 4. Deploy functions (`npm i -g supabase`, `supabase login`, `supabase link --project-ref YOUR-REF`):
    ```
-   supabase secrets set GMAIL_USER=you@gmail.com GMAIL_APP_PASSWORD=xxxxxxxxxxxxxxxx REMINDER_SECRET=<same random string> APP_URL=https://jonasrookie.com
+   supabase secrets set RESEND_API_KEY=re_xxxx MAIL_FROM="Daily Tracker <reminder@jonasrookie.com>" REMINDER_SECRET=<same random string> APP_URL=https://jonasrookie.com
    supabase functions deploy daily-reminder
    supabase functions deploy health-ingest
    ```
-   The Gmail app password comes from Google Account → Security → 2-Step Verification → App passwords.
+   Get the Resend API key at resend.com (free plan) after adding and verifying the jonasrookie.com domain; reminders go to the address saved in Settings.
 5. Sign in to the app → Settings → set your reminder email and timezone.
 
 The reminder runs daily at 13:00 UTC (21:00 Manila); change it in the `cron.schedule` call.
@@ -38,4 +38,5 @@ Apple exposes HealthKit only on-device, with no web API. Create an iOS Shortcut 
 
 ## Security
 All tables use RLS (`user_id = auth.uid()`); the anon key is safe to ship. Keep signups disabled. Treat the ingest token as a password.
+
 
